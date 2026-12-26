@@ -1,0 +1,6 @@
+{
+  "name": "Spicy Lane Restaurant",
+  "description": "A dark luxury dining experience featuring wood-fired spice cuisine, fluid liquid animations, signature global dishes, gallery, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

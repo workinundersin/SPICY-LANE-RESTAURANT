@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #090707;
+  --color-charcoal: #130f0e;
+  --color-charcoal-elevated: #1a1412;
+  --color-ember-red: #d92b11;
+  --color-ember-crimson: #991b1b;
+  --color-ember-orange: #ea580c;
+  --color-ember-gold: #e5a93c;
+  --color-ivory: #faf6f1;
+  --color-stone-muted: #b6aba3;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #090707;
+  color: #faf6f1;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #090707;
+}
+
+body {
+  background-color: #090707;
+  color: #faf6f1;
+  overflow-x: hidden;
+  letter-spacing: 0.008em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Custom sleek dark liquid scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090707;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #991b1b 0%, #ea580c 55%, #e5a93c 100%);
+  border-radius: 9999px;
+}
+
+/* =========================================
+   LIQUID GLASS MATERIAL SYSTEM
+   ========================================= */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(38, 24, 20, 0.44) 0%,
+    rgba(16, 11, 10, 0.56) 55%,
+    rgba(28, 16, 12, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 224, 192, 0.16);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 244, 226, 0.22),
+    inset 0 -1px 22px 0 rgba(234, 88, 12, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.liquid-glass-strong {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(36, 22, 18, 0.62) 0%,
+    rgba(12, 9, 9, 0.72) 60%,
+    rgba(26, 15, 11, 0.66) 100%
+  );
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid rgba(255, 228, 198, 0.22);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 248, 232, 0.3),
+    inset 0 -1px 24px 0 rgba(217, 43, 17, 0.12),
+    0 28px 65px -20px rgba(0, 0, 0, 0.9);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 235, 212, 0.14) 0%,
+    rgba(234, 88, 12, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 228, 198, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 250, 240, 0.28),
+    inset 0 -1px 10px rgba(234, 88, 12, 0.12);
+}
+
+/* Specular diagonal glass sweep on hover */
+.glass-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 240, 215, 0.12) 45%,
+    rgba(234, 88, 12, 0.08) 52%,
+    transparent 75%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: inherit;
+}
+
+.glass-sheen:hover::after {
+  transform: translateX(115%);
+}
+
+/* Continuous organic liquid blob drift keyframes */
+@keyframes liquidDriftOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  }
+  33% {
+    transform: translate3d(42px, -34px, 0) scale(1.1) rotate(10deg);
+    border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%;
+  }
+  66% {
+    transform: translate3d(-30px, 28px, 0) scale(0.95) rotate(-8deg);
+    border-radius: 38% 62% 52% 48% / 60% 38% 62% 40%;
+  }
+}
+
+@keyframes liquidDriftTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    transform: translate3d(-48px, -38px, 0) scale(1.14) rotate(-12deg);
+    border-radius: 35% 65% 62% 38% / 42% 62% 38% 58%;
+  }
+}
+
+@keyframes liquidDriftThree {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 52% 48% 42% 58% / 58% 40% 60% 42%;
+  }
+  50% {
+    transform: translate3d(34px, 44px, 0) scale(1.08);
+    border-radius: 40% 60% 66% 34% / 48% 62% 38% 52%;
+  }
+}
+
+@keyframes liquidWaveFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 4px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes emberSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-liquid-one {
+  animation: liquidDriftOne 15s ease-in-out infinite;
+}
+
+.animate-liquid-two {
+  animation: liquidDriftTwo 19s ease-in-out infinite;
+}
+
+.animate-liquid-three {
+  animation: liquidDriftThree 23s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: liquidWaveFlow 12s ease-in-out infinite;
+}
+
+.animate-ember-spin {
+  animation: emberSpinSlow 24s linear infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.3) saturate(2.4) hue-rotate(345deg);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-liquid-one,
+  .animate-liquid-two,
+  .animate-liquid-three,
+  .animate-wave-flow,
+  .animate-ember-spin {
+    animation: none !important;
+  }
+  .glass-sheen::after {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
